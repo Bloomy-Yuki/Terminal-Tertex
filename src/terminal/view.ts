@@ -44,6 +44,7 @@ import {
   writeStateCollaboratively,
 } from "@polyipseity/obsidian-plugin-library";
 import type { FitAddon, ITerminalDimensions } from "@xterm/addon-fit";
+import type { ImageAddon } from "@xterm/addon-image";
 import type { LigaturesAddon } from "@xterm/addon-ligatures";
 import type { SearchAddon } from "@xterm/addon-search";
 import type { Unicode11Addon } from "@xterm/addon-unicode11";
@@ -127,6 +128,10 @@ const os = dynamicRequire<typeof import("node:os")>(BUNDLE, "node:os"),
   xtermAddonCanvas = dynamicRequire<typeof import("@xterm/addon-canvas")>(
     BUNDLE,
     "@xterm/addon-canvas",
+  ),
+  xtermAddonImage = dynamicRequire<typeof import("@xterm/addon-image")>(
+    BUNDLE,
+    "@xterm/addon-image",
   ),
   xtermAddonLigatures = dynamicRequire<typeof import("@xterm/addon-ligatures")>(
     BUNDLE,
@@ -1936,6 +1941,8 @@ export class TerminalView extends ItemView {
         const [
             { CanvasAddon },
 
+            { ImageAddon },
+
             { LigaturesAddon },
 
             { SearchAddon },
@@ -1947,6 +1954,7 @@ export class TerminalView extends ItemView {
             { WebglAddon },
           ] = await Promise.all([
             xtermAddonCanvas,
+            xtermAddonImage,
             xtermAddonLigatures,
             xtermAddonSearch,
             xtermAddonUnicode11,
@@ -2130,6 +2138,13 @@ export class TerminalView extends ItemView {
                   return profile.type === "invalid" || profile.followTheme;
                 },
               }),
+              /*
+               * Sixel and iTerm2 inline images, which TUIs such as OpenCode
+               * use for pictures and typeset math. The add-on answers DA1
+               * with Sixel support and enables the pixel-size reports
+               * (CSI 14 t, CSI 16 t) programs need to size Sixel images.
+               */
+              image: new ImageAddon(),
               ligatures: new LigaturesAddon({}),
               renderer: new RendererAddon(
                 () => new CanvasAddon(),
@@ -2570,6 +2585,7 @@ export namespace TerminalView {
     readonly disposer: DisposerAddon;
     readonly dragAndDrop: DragAndDropAddon;
     readonly followTheme: FollowThemeAddon;
+    readonly image: ImageAddon;
     readonly ligatures: LigaturesAddon;
     readonly renderer: RendererAddon;
     readonly rightClickAction: RightClickActionAddon;

@@ -8,6 +8,8 @@ const BUNDLE0 = deepFreeze({
 
   "@xterm/addon-fit": (): unknown => require("@xterm/addon-fit"),
 
+  "@xterm/addon-image": (): unknown => require("@xterm/addon-image"),
+
   "@xterm/addon-ligatures": (): unknown => require("@xterm/addon-ligatures"),
 
   "@xterm/addon-search": (): unknown => require("@xterm/addon-search"),
@@ -30,6 +32,7 @@ export const BUNDLE = new Map(Object.entries(BUNDLE0)),
       readonly [
         "@xterm/addon-canvas",
         "@xterm/addon-fit",
+        "@xterm/addon-image",
         "@xterm/addon-ligatures",
         "@xterm/addon-search",
         "@xterm/addon-serialize",

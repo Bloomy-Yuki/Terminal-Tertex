@@ -720,7 +720,7 @@ function view(over: Partial<Scene> = {}): View {
     header = box(
       `workspace-tab-header${scene.active ? " is-active" : ""}`,
       [inner],
-      { "data-type": "terminal:terminal", ...written, ...pointed },
+      { "data-type": "terminal-tertex:terminal", ...written, ...pointed },
     ),
     split = box(scene.split, [header], pointed),
     body = box(scene.light ? "theme-light" : "theme-dark", [split], pointed),
@@ -1770,7 +1770,7 @@ describe("tab-status.css", () => {
         first.name === "workspace-tab-header" &&
         second?.kind === "attribute" &&
         second.name === "data-type" &&
-        second.value === "terminal:terminal"
+        second.value === "terminal-tertex:terminal"
       );
     },
     /** The classes of the tab icon's own root element. */
@@ -1850,7 +1850,7 @@ describe("tab-status.css", () => {
               part("svg", new Map([["class", "svg-icon"]]), [TAB_ICON]),
             ]) {
               const header = box(`workspace-tab-header${active}`, [], {
-                  "data-type": "terminal:terminal",
+                  "data-type": "terminal-tertex:terminal",
                   ...written,
                 }),
                 inner = box("workspace-tab-header-inner", []),
@@ -1996,7 +1996,7 @@ describe("tab-status.css", () => {
     for (const { name, value } of asked) {
       if (name === "data-type") {
         // Obsidian's own: the view type of the tab.
-        expect(value).toBe("terminal:terminal");
+        expect(value).toBe("terminal-tertex:terminal");
         continue;
       }
       expect(Object.keys(written), name).toContain(name);

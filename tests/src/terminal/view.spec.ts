@@ -176,6 +176,7 @@ vi.mock("../../../src/imports.js", () => {
   }
   const dummy = (): Record<string, unknown> => ({
     CanvasAddon: DummyAddon,
+    ImageAddon: DummyAddon,
     LigaturesAddon: DummyAddon,
     SearchAddon: DummyAddon,
     Unicode11Addon: DummyAddon,
@@ -185,6 +186,7 @@ vi.mock("../../../src/imports.js", () => {
   const entries: Array<[string, () => Record<string, unknown>]> = [
     ["@xterm/addon-canvas", dummy],
     ["@xterm/addon-fit", dummy],
+    ["@xterm/addon-image", dummy],
     ["@xterm/addon-ligatures", dummy],
     ["@xterm/addon-search", dummy],
     ["@xterm/addon-serialize", dummy],

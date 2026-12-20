@@ -1,14 +1,14 @@
 {
-  "author": "polyipseity",
-  "authorUrl": "https://github.com/polyipseity",
-  "description": "Integrate consoles, shells, and terminals.",
+  "author": "polyipseity, Bloomy-Yuki",
+  "authorUrl": "https://github.com/Bloomy-Yuki/Terminal-Tertex",
+  "description": "Integrate consoles, shells, and terminals, with Sixel and iTerm2 inline images (for TerTex math in OpenCode). Fork of Terminal by polyipseity.",
   "fundingUrl": {
     "Buy Me a Coffee": "https://buymeacoffee.com/polyipseity",
     "GitHub Sponsors": "https://github.com/sponsors/polyipseity"
   },
-  "id": "terminal",
+  "id": "terminal-tertex",
   "isDesktopOnly": false,
   "minAppVersion": "1.4.11",
-  "name": "Terminal",
+  "name": "Terminal-Tertex",
   "version": "rolling"
 }

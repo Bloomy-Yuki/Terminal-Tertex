@@ -2,6 +2,16 @@
 
 Integrate consoles, shells, and terminals inside [Obsidian].
 
+> **Terminal-Tertex** (plugin ID `terminal-tertex`) is a fork of Terminal
+> that installs beside it and loads xterm.js's
+> [image add-on](https://github.com/xtermjs/xterm.js/tree/master/addons/addon-image),
+> so programs can show Sixel and iTerm2 inline images in the terminal. The
+> terminal also answers pixel-size queries (CSI 14 t, CSI 16 t) and reports
+> Sixel in DA1. It was made for [TerTex](https://github.com/Bloomy-Yuki/TerTex),
+> which typesets LaTeX math in OpenCode's terminal UI. Install by copying
+> `main.js`, `styles.css` and `manifest.json` from a build into
+> `.obsidian/plugins/terminal-tertex/`, then enable it instead of Terminal.
+
 [![Buy Me a Coffee/embed][Buy Me a Coffee/embed]][Buy Me a Coffee]
 
 [Repository][repository] · [Changelog][changelog] · [Community plugin][community plugin] · [Related][related] · [Features](#features) · [Installation](#installation) · [Usage](#usage) · [Contributing](#contributing) · [Security](#security)
