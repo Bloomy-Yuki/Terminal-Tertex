@@ -1,5 +1,14 @@
 @import "@xterm/xterm/css/xterm.css";
 
+/*
+ * The image add-on's layer has the screen's resolution in device pixels
+ * (`image-hidpi.ts`); show it at the screen element's CSS size.
+ */
+.xterm .xterm-screen canvas.xterm-image-layer {
+  height: 100%;
+  width: 100%;
+}
+
 /* Hidden off-screen probe used to resolve CSS variables into concrete colors. */
 .terminal\:color-probe {
   height: 0;

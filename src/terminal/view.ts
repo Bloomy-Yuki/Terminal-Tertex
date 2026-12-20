@@ -111,6 +111,7 @@ import {
   parseWin32BuildNumber,
   settleConsoleHostBackendOptions,
 } from "./options.js";
+import { sharpImages } from "./image-hidpi.js";
 import { ProgramFaceTracker } from "./program-face.js";
 import { PROFILE_PROPERTIES, openProfile } from "./profile-properties.js";
 import {
@@ -2175,6 +2176,11 @@ export class TerminalView extends ItemView {
           ),
           { pseudoterminal, terminal, addons } = emulator,
           { disposer, renderer, search } = addons;
+        // Images at the screen's resolution rather than its CSS pixels.
+        const sharp = sharpImages(terminal, addons.image);
+        disposer.push(() => {
+          sharp.dispose();
+        });
         /*
          * What the program reports is heard only while Program status is not
          * None: until then nothing of it is on this terminal, so a report is
